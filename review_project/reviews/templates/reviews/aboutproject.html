@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About — Fake Review Detector</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+      .hero { background: linear-gradient(135deg,#0d6efd22,#6c757d11); padding: 3.5rem 1rem; border-radius: .75rem; }
+      .feature-icon { width:64px; height:64px; display:flex; align-items:center; justify-content:center; font-size:28px; border-radius:12px; background: #f8f9fa; }
+      .team-photo { width:120px; height:120px; object-fit:cover; border-radius: .75rem; }
+    </style>
+  </head>
+  <body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+  <div class="container-fluid">
+    <a class="navbar-brand text-white fw-bold" href="/">Fake Review Detector</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link text-white fw-semibold" href="{% url "homepage" %}">Home</a></li>
+       <li class="nav-item"><a class="nav-link  text-white" href="{% url "about"%}">About</a></li>
+        <li class="nav-item"><a class="nav-link text-white fw-semibold" href="{% url "contactus" %}">Contact us</a></li>
+           <li class="nav-item"><a class="nav-link  text-white fw-semibold" href="{% url "Dashboard"%}">Dashboard</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+    <main class="container my-5">
+      <header class="hero mb-4 p-4">
+        <div class="row align-items-center">
+          <div class="col-md-8">
+            <h1 class="display-6 mb-2">Detect fake product reviews — fast & reliable</h1>
+            <p class="lead mb-3">Fake Review Detector helps e-commerce platforms, sellers, and researchers quickly identify likely fake or manipulated product reviews using machine learning, heuristic analysis, and visual dashboards.</p>
+            <p class="mb-0"><strong>Use cases:</strong> moderation, quality assurance, marketplace trust, research and analytics.</p>
+          </div>
+   
+        </div>
+      </header>
+
+      <section id="about" class="mb-5">
+        <h2>What this project does</h2>
+        <p>Fake Review Detector is a full-stack web application built to help teams identify suspicious review activity. The system accepts raw review text (or a product URL), preprocesses the data, runs it through a trained classification model, and presents results in an interactive dashboard showing totals, percentages, and trends.</p>
+
+        <div class="row g-3 mt-3">
+          <div class="col-md-6">
+            <div class="card h-100">
+              <div class="card-body">
+                <h5 class="card-title">How it works</h5>
+                <ol>
+                  <li><strong>Input:</strong> paste a review or product URL (scraper extracts reviews).</li>
+                  <li><strong>Preprocessing:</strong> cleaning, tokenization, stopword handling, lemmatization.</li>
+                  <li><strong>Prediction:</strong> vectorize text and run through an ML model that outputs fake / real probability.</li>
+                  <li><strong>Dashboard:</strong> aggregate results, visualizations (pie charts, time series), and export options.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card h-100">
+              <div class="card-body">
+                <h5 class="card-title">Why it matters</h5>
+                <p>Fake or manipulated reviews distort buyer trust and harm honest sellers. Automating detection reduces manual moderation workload, surfaces suspicious patterns quickly, and improves marketplace integrity.</p>
+                <p class="mb-0"><strong>Outcomes:</strong> fewer bogus reviews shown to shoppers, improved vendor accountability, and cleaner datasets for analytics.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="mb-5">
+  <h2 class="text-center mb-4">Key Features</h2>
+  <div class="container">
+    <div class="row justify-content-between">
+      
+      <!-- Left Feature -->
+      <div class="col-md-5">
+        <div class="card h-100 p-3 shadow-sm">
+          <div class="d-flex gap-3 align-items-start">
+            <div class="feature-icon fs-2">🔎</div>
+            <div>
+              <h5>Text Classification</h5>
+              <p class="mb-0">
+                Stateful text preprocessing and ML model classify reviews as likely fake or genuine with probability scores.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="col-md-5">
+        <div class="card h-100 p-3 shadow-sm">
+          <div class="d-flex gap-3 align-items-start">
+            <div class="feature-icon fs-2">📊</div>
+            <div>
+              <h5>Interactive Dashboard</h5>
+              <p class="mb-0">
+                Overview cards, pie charts for distribution, and a timeline for review activity (real vs fake).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+ 
+      </section>
+
+      <section id="tech" class="mb-5">
+        <h2>Tech stack & data</h2>
+        <div class="row mt-3">
+          <div class="col-md-6">
+            <ul>
+              <li><strong>Frontend:</strong> Bootstrap 5, HTML, JavaScript (optional React/Bootstrap integration)</li>
+              <li><strong>Backend:</strong> Django</li>
+              <li><strong>ML:</strong> scikit-learn SVM , logistic regression TF-IDF </li>
+              <li><strong>Storage:</strong>  SQLite for storing reviews data for dashboard</li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <p>The model is trained on labelled review datasets (public + internally labelled). The system supports model versioning and retraining pipelines so performance improves as more verified labels are collected.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="team" class="mb-5">
+        <h2>Team</h2>
+        <p class="mb-3">Meet the people who built this project. Replace the placeholder names/links with real ones.</p>
+        <div class="row g-4">
+          <div class="col-md-4 text-center">
+             
+            <h5>Nihal</h5>
+            <p class="mb-1">Lead Developer</p>
+            <p class="mb-0"><a href="#">GitHub</a> · <a href="#">LinkedIn</a></p>
+          </div>
+
+          <div class="col-md-4 text-center">
+           
+            <h5>Abdullah</h5>
+            <p class="mb-1">ML Engineer</p>
+            <p class="mb-0"><a href="#">GitHub</a> · <a href="#">LinkedIn</a></p>
+          </div>
+
+          <div class="col-md-4 text-center">
+             
+            <h5>Humaid Ahmad Kidwai</h5>
+            <p class="mb-1">Product & UX</p>
+            <p class="mb-0"><a href="#">GitHub</a> · <a href="#">LinkedIn</a></p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="bg-light py-4">
+      <div class="container text-center small">
+        <p class="mb-0">© <span id="year"></span> Fake Review Detector — Built for marketplace trust.</p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  </body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+   
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+
+ 
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+  <div class="container-fluid">
+    <a class="navbar-brand text-white fw-bold" href="/">Fake Review Detector</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link text-white fw-semibold" href="{% url "homepage" %}">Home</a></li>
+        <li class="nav-item"><a class="nav-link  text-white" href="{% url "geturl"%}">Get URL</a></li>
+        <li class="nav-item"><a class="nav-link text-white fw-semibold" href="{% url "contactus" %}">Contact us</a></li>
+           <li class="nav-item"><a class="nav-link  text-white fw-semibold" href="{% url "Dashboard"%}">Dashboard</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<h2 class="text-center mb-4">Dashboard</h2>
+
+
+<canvas id="reviewChart" width="400" height="400" style="max-width: 500px; margin:auto;"></canvas>
+
+
+<div class="container text-center">
+    <div class="row">
+        <div class="col">
+            <h4>Total Reviews</h4>
+            <p>{{ total_reviews }}</p>
+        </div>
+        <div class="col text-success">
+            <h4>Real Reviews ✅</h4>
+            <p>{{ total_real }}</p>
+        </div>
+        <div class="col text-danger">
+            <h4>Fake Reviews ❌</h4>
+            <p>{{ total_fake }}</p>
+        </div>
+    </div>
+</div>
+
+<hr>
+
+<h4>Recent Reviews</h4>
+<table class="table table-bordered">
+    <tr>
+        <th>Review</th>
+        <th>Prediction</th>
+        <th>Time</th>
+    </tr>
+    {% for r in reviews %}
+    <tr>
+        <td>{{ r.text }}</td>
+        <td>
+            {% if r.prediction %}
+            <span class="badge bg-success">Real</span>
+            {% else %}
+            <span class="badge bg-danger">Fake</span>
+            {% endif %}
+        </td>
+        <td>{{ r.created_at }}</td>
+    </tr>
+    {% endfor %}
+</table>
+ 
+ 
+ 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  const ctx = document.getElementById('reviewChart');
+
+  new Chart(ctx, {
+    type: 'pie',
+    data: {
+      labels: ['Real Reviews', 'Fake Reviews'],
+      datasets: [{
+        data: [{{ total_real }}, {{ total_fake }}],
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'bottom' }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

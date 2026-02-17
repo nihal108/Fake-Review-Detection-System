@@ -1,0 +1,89 @@
+{% load static %}
+
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Contact Us - Team</title>
+
+    <!-- BOOTSTRAP CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- BOOTSTRAP ICONS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+
+ 
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+  <div class="container-fluid">
+    <a class="navbar-brand text-white fw-bold" href="/">Fake Review Detector</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link text-white fw-semibold" href="{% url "homepage" %}">Home</a></li>
+        <li class="nav-item"><a class="nav-link  text-white" href="{% url "geturl"%}">Get URL</a></li>
+        <li class="nav-item"><a class="nav-link  text-white" href="{% url "contactus"%}">Contact Us</a></li>
+          <li class="nav-item"><a class="nav-link  text-white" href="{% url "Dashboard"%}">Dashboard</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container text-center">
+    <h2 class="mb-4">Meet Our Team</h2>
+    <p class="mb-5 text-muted">We are a group of passionate developers working together to build meaningful projects.</p>
+
+    <div class="row justify-content-center g-4">
+
+         <div class="col-md-4">
+            <div class="card p-3 shadow-sm">
+              <img src="{% static 'images/Nihal_gupta.jpeg' %}" class="rounded-circle mx-auto mb-3"  width="140" height="140"   alt="Nihal Gupta">
+                <h4>Nihal Gupta</h4>
+                <p class="text-muted">Role / Position</p>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vitae dui nec urna dapibus elementum.</p>
+                <div>
+                    <a href="https://github.com/nihal108"  target="_blank" class="me-3"><i class="bi bi-github fs-4"></i></a>
+                    <a href="https://www.linkedin.com/in/guptanihal" target="_blank"><i class="bi bi-linkedin fs-4"></i></a>
+                </div>
+            </div>
+        </div>
+
+         <div class="col-md-4">
+            <div class="card p-3 shadow-sm">
+            <img src="{% static 'images/Abdullah1.jpeg' %}"   class="rounded-circle mx-auto mb-3"   width="140" height="140"    alt="Abdullah"> 
+            <h4>Abdullah Suhail</h4>
+                <p class="text-muted">Role / Position</p>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vitae dui nec urna dapibus elementum.</p>
+                <div>
+                    <a href="https://github.com/AbdullahSuhail"  target="_blank" class="me-3"><i class="bi bi-github fs-4"></i></a>
+                    <a href="https://www.linkedin.com/in/abdullah-suhail-a87b15219/" target="_blank"><i class="bi bi-linkedin fs-4"></i></a>
+                </div>
+            </div>
+        </div>
+
+         <div class="col-md-4">
+            <div class="card p-3 shadow-sm">
+                <img src="{% static 'images/Humaid.jpeg' %}"   class="rounded-circle mx-auto mb-3"   width="140" height="140"    alt="Humaid"> 
+                <h4>Humaid Ahmad Kidwai</h4>
+                <p class="text-muted">Role / Position</p>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vitae dui nec urna dapibus elementum.</p>
+                <div>
+                    <a href="https://github.com/Hum-developer"   target="_blank" class="me-3"><i class="bi bi-github fs-4"></i></a>
+                    <a href="https://www.linkedin.com/in/humaid-ahmad-kidwai-767749262?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"   target="_blank" ><i class="bi bi-linkedin fs-4"></i></a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+ 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
